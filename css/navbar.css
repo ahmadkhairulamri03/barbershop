@@ -1,0 +1,109 @@
+/* css/navbar.css */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    background: rgba(251, 250, 249, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(209, 4, 5, 0.1);
+    height: 80px;
+    transition: all 0.3s ease;
+}
+
+.navbar--scrolled {
+    height: 64px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.navbar__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar__logo-text {
+    font-size: var(--text-headline-md);
+    font-family: var(--font-family);
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+}
+
+.navbar__logo-subtitle {
+    font-size: var(--text-label-caps);
+    color: rgba(209, 4, 5, 0.6);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label-caps);
+    font-weight: var(--fw-label-caps);
+    display: none;
+}
+
+.navbar__menu {
+    display: none;
+    align-items: center;
+    gap: 32px;
+}
+
+.navbar__link {
+    font-size: var(--text-label-caps);
+    font-weight: var(--fw-label-caps);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label-caps);
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.navbar__link:hover {
+    color: var(--primary);
+}
+
+.navbar__link--active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 4px;
+}
+
+.navbar__cta {
+    background-color: var(--primary);
+    color: var(--text-on-primary);
+    padding: 12px 32px;
+    border-radius: 20px;
+    font-size: var(--text-label-caps);
+    font-weight: var(--fw-label-caps);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-label-caps);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.navbar__cta:hover {
+    background-color: #fff;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+}
+.navbar__cta:active {
+    transform: scale(0.95);
+}
+
+@media (min-width: 768px) {
+    .navbar__logo-subtitle {
+        display: block;
+    }
+    .navbar__menu {
+        display: flex;
+    }
+}
+

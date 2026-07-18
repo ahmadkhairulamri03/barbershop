@@ -1,0 +1,29 @@
+/* css/responsive.css */
+/* Common media queries tweaks that might not fit purely in component files */
+@media (max-width: 767px) {
+    :root {
+        --text-display: 64px;
+        --text-headline-lg: 32px;
+    }
+    
+    .navbar__cta span {
+        display: none;
+    }
+    
+    .navbar__cta::after {
+        content: "Chat";
+    }
+    
+    .about__collage {
+        height: 400px;
+    }
+    
+    .contact__map {
+        height: 300px;
+    }
+    
+    .gallery__item {
+        height: 240px;
+    }
+}
+

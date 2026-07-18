@@ -1,0 +1,67 @@
+/* css/global.css */
+body {
+    background-color: var(--background);
+    color: var(--text-on-bg);
+    font-family: var(--font-family);
+    font-size: var(--text-body-md);
+    line-height: var(--lh-body-md);
+    font-weight: var(--fw-body-md);
+    overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+/* Global utility classes that are used across sections for BEM block alignment */
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-white { color: var(--text-on-primary); }
+
+.bg-primary { background-color: var(--primary); }
+.bg-surface-lowest { background-color: var(--background); }
+.bg-background { background-color: var(--background); }
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Global Section Titles */
+.section-label {
+    display: inline-block;
+    font-size: var(--text-label-caps);
+    line-height: var(--lh-label-caps);
+    letter-spacing: var(--ls-label-caps);
+    font-weight: var(--fw-label-caps);
+    color: var(--primary);
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: var(--font-family);
+    font-size: var(--text-headline-lg);
+    line-height: var(--lh-headline-lg);
+    letter-spacing: var(--ls-headline-lg);
+    font-weight: var(--fw-headline-lg);
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-top: var(--stack-sm);
+}
+
