@@ -1,8 +1,8 @@
-/* Global Styles */
+/* Global Styles - Light Theme */
 body {
     font-family: var(--font-sans);
-    background-color: var(--bg-dark);
-    color: var(--accent);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     overflow-x: hidden;
 }
 
@@ -13,11 +13,11 @@ body {
     width: 100%;
 }
 
-/* Typography & Labels */
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
-    color: var(--accent);
+    color: var(--text-dark);
 }
 
 .section-label {
@@ -36,9 +36,10 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.02em;
     margin-bottom: var(--spacing-8);
     text-transform: uppercase;
+    color: var(--text-dark);
 }
 
-/* Material Symbols Adjustments */
+/* Material Symbols */
 .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     display: inline-block;
@@ -68,7 +69,7 @@ h1, h2, h3, h4, h5, h6 {
     background-color: #25d366;
     color: #ffffff;
     border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     position: relative;
     z-index: 2;
     transition: transform var(--transition-fast), background-color var(--transition-fast);
@@ -88,8 +89,8 @@ h1, h2, h3, h4, h5, h6 {
     right: 70px;
     top: 50%;
     transform: translateY(-50%) translateX(10px);
-    background-color: var(--bg-darker);
-    color: var(--accent);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
     padding: var(--spacing-2) var(--spacing-4);
     border-radius: var(--border-radius);
     font-size: var(--font-sm);
@@ -98,7 +99,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-fast), transform var(--transition-fast);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-light);
     box-shadow: var(--shadow-lg);
 }
 

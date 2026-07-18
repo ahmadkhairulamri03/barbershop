@@ -1,28 +1,31 @@
 :root {
     /* Colors */
     --primary: #d10405;
-    --primary-hover: #b00304;
+    --primary-hover: #a00304;
     --accent: #fbfaf9;
-    --accent-muted: #e5e4e3;
-    --bg-dark: #0d0d0d;
-    --bg-darker: #050505;
-    --bg-card: #161616;
-    --bg-card-hover: #222222;
-    --border-color: rgba(251, 250, 249, 0.1);
+    --bg-light: #ffffff;
+    --bg-section: #fbfaf9;
+    --border-color: #d10405;
+    --border-light: rgba(209, 4, 5, 0.2);
     
-    /* Typography */
+    /* Typography colors */
+    --text-dark: #1a1a1a;
+    --text-muted: #555555;
+    --text-light: #ffffff;
+    
+    /* Typography fonts */
     --font-sans: 'Hanken Grotesk', sans-serif;
     
     /* Font Sizes */
-    --font-xs: 0.75rem;     /* 12px */
-    --font-sm: 0.875rem;    /* 14px */
-    --font-base: 1rem;      /* 16px */
-    --font-lg: 1.125rem;    /* 18px */
-    --font-xl: 1.25rem;     /* 20px */
-    --font-2xl: 1.5rem;     /* 24px */
-    --font-3xl: 2rem;       /* 32px */
-    --font-4xl: 3rem;       /* 48px */
-    --font-5xl: 4rem;       /* 64px */
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 1rem;
+    --font-lg: 1.125rem;
+    --font-xl: 1.25rem;
+    --font-2xl: 1.5rem;
+    --font-3xl: 2rem;
+    --font-4xl: 2.75rem;
+    --font-5xl: 3.75rem;
     
     /* Spacing */
     --spacing-1: 0.25rem;
@@ -41,16 +44,16 @@
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     
     /* Shadow */
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    --shadow-glow: 0 0 15px rgba(209, 4, 5, 0.5);
+    --shadow-sm: 0 2px 4px rgba(209, 4, 5, 0.05);
+    --shadow-md: 0 4px 10px rgba(209, 4, 5, 0.08);
+    --shadow-lg: 0 10px 25px rgba(209, 4, 5, 0.12);
+    --shadow-glow: 0 0 15px rgba(209, 4, 5, 0.3);
     
     /* Layout */
     --container-max-width: 1200px;
     --header-height: 80px;
-    --border-radius: 8px;
-    --border-radius-lg: 16px;
+    --border-radius: 6px;
+    --border-radius-lg: 12px;
     
     /* Z-Index */
     --z-back: -1;

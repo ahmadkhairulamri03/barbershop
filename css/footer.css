@@ -1,8 +1,8 @@
-/* Footer Styles */
+/* Footer Styles - Red Background */
 .footer {
     padding: var(--spacing-16) 0 var(--spacing-12);
-    background-color: var(--bg-darker);
-    border-top: 1px solid var(--border-color);
+    background-color: var(--primary);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer__top {
@@ -10,7 +10,7 @@
     justify-content: space-between;
     align-items: center;
     padding-bottom: var(--spacing-8);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     margin-bottom: var(--spacing-8);
     flex-wrap: wrap;
     gap: var(--spacing-6);
@@ -24,7 +24,7 @@
 .footer__logo-text {
     font-size: var(--font-2xl);
     font-weight: 800;
-    color: var(--primary);
+    color: var(--text-light);
     letter-spacing: -0.03em;
 }
 
@@ -37,12 +37,12 @@
 .footer__link {
     font-size: var(--font-sm);
     font-weight: 600;
-    color: var(--accent-muted);
+    color: rgba(255, 255, 255, 0.8);
     transition: color var(--transition-fast);
 }
 
 .footer__link:hover {
-    color: var(--primary);
+    color: var(--accent);
 }
 
 .footer__bottom {
@@ -50,7 +50,7 @@
     justify-content: space-between;
     align-items: center;
     font-size: var(--font-xs);
-    color: rgba(251, 250, 249, 0.4);
+    color: rgba(255, 255, 255, 0.6);
     flex-wrap: wrap;
     gap: var(--spacing-4);
 }

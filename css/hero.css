@@ -1,4 +1,4 @@
-/* Hero Section */
+/* Hero Section - Light theme with red accents */
 .hero {
     position: relative;
     height: 100vh;
@@ -43,11 +43,12 @@
     left: 0;
     width: 100%;
     height: 100%;
+    /* Thin overlay: Left side has a dark gradient for text contrast, right has a very thin red overlay (10-20%) */
     background: linear-gradient(
         to right,
-        rgba(5, 5, 5, 0.9) 0%,
-        rgba(5, 5, 5, 0.7) 40%,
-        rgba(5, 5, 5, 0.4) 100%
+        rgba(5, 5, 5, 0.75) 0%,
+        rgba(5, 5, 5, 0.4) 50%,
+        rgba(209, 4, 5, 0.15) 100%
     );
     z-index: 1;
 }
@@ -58,14 +59,15 @@
     max-width: 680px;
     padding: 0 var(--spacing-8);
     margin-left: max(var(--spacing-8), calc((100vw - var(--container-max-width)) / 2 + var(--spacing-6)));
+    color: var(--text-light);
 }
 
 .hero__badge {
     display: inline-block;
     padding: var(--spacing-2) var(--spacing-4);
-    background-color: rgba(209, 4, 5, 0.15);
-    border: 1px solid var(--primary);
-    color: var(--accent);
+    background-color: var(--primary);
+    border: 2px solid var(--primary);
+    color: var(--text-light);
     font-size: var(--font-xs);
     font-weight: 700;
     letter-spacing: 0.2em;
@@ -81,11 +83,12 @@
     letter-spacing: -0.02em;
     margin-bottom: var(--spacing-6);
     text-transform: uppercase;
+    color: var(--text-light);
 }
 
 .hero__description {
     font-size: clamp(var(--font-base), 2vw, var(--font-lg));
-    color: var(--accent-muted);
+    color: rgba(255, 255, 255, 0.9);
     line-height: 1.6;
     margin-bottom: var(--spacing-8);
     font-weight: 400;
@@ -108,7 +111,7 @@
     text-transform: uppercase;
     letter-spacing: 0.1em;
     border-radius: var(--border-radius);
-    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hero__button--primary {
@@ -118,23 +121,24 @@
 }
 
 .hero__button--primary:hover {
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-glow);
+    background-color: var(--accent);
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 10px 25px rgba(209, 4, 5, 0.4);
 }
 
 .hero__button--secondary {
     background-color: transparent;
-    color: var(--accent);
-    border: 2px solid var(--accent);
+    color: var(--text-light);
+    border: 2px solid var(--text-light);
 }
 
 .hero__button--secondary:hover {
     background-color: var(--accent);
-    color: var(--bg-dark);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+    color: var(--primary);
+    border-color: var(--accent);
+    transform: scale(1.05) translateY(-2px);
 }
 
 .hero__button .material-symbols-outlined {

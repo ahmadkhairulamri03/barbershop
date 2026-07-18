@@ -1,4 +1,4 @@
-/* Responsive Styles & Media Queries */
+/* Responsive Styles & Breakpoints - Light Theme */
 
 /* Tablet Breakpoint (max-width: 1024px) */
 @media (max-width: 1024px) {
@@ -57,10 +57,10 @@
     }
     
     .navbar__menu {
-        display: none; /* Hide default menu, can be toggled via JS class active/open */
+        display: none;
     }
     
-    /* Mobile-menu open state styling if JS toggles it */
+    /* Mobile-menu open state styling */
     .navbar__menu.active,
     .navbar__menu.navbar__menu--open {
         display: flex;
@@ -69,12 +69,13 @@
         top: var(--header-height);
         left: 0;
         width: 100%;
-        background-color: rgba(5, 5, 5, 0.98);
-        border-bottom: 1px solid var(--border-color);
+        background-color: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         padding: var(--spacing-8) 0;
         gap: var(--spacing-6);
         align-items: center;
         z-index: var(--z-navbar);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
     }
     
     .navbar__cta {
@@ -98,8 +99,9 @@
     .hero__overlay {
         background: linear-gradient(
             to bottom,
-            rgba(5, 5, 5, 0.8) 0%,
-            rgba(5, 5, 5, 0.9) 100%
+            rgba(5, 5, 5, 0.75) 0%,
+            rgba(5, 5, 5, 0.5) 60%,
+            rgba(209, 4, 5, 0.15) 100%
         );
     }
     
@@ -136,10 +138,10 @@
 /* Mobile Small Breakpoint (max-width: 480px) */
 @media (max-width: 480px) {
     .navbar__cta span {
-        display: none; /* Hide text, only show icon or change content to icon */
+        display: none;
     }
     .navbar__cta::after {
-        content: 'WA'; /* Simple indicator if text hidden */
+        content: 'WA';
     }
     
     .about__collage {
