@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kallolo Barbershop | Premium Men's Grooming</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f6",
+                        "secondary": "#5e5e5e",
+                        "outline": "#936e69",
+                        "tertiary-fixed-dim": "#b6c4ff",
+                        "on-primary-container": "#ffe0db",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#291714",
+                        "surface-dim": "#f5d2cd",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#ffe9e6",
+                        "outline-variant": "#e8bdb6",
+                        "surface-variant": "#fedbd5",
+                        "inverse-surface": "#402b28",
+                        "background": "#fff8f6",
+                        "secondary-container": "#e0dfdf",
+                        "primary-container": "#d10405",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdad5",
+                        "inverse-on-surface": "#ffedea",
+                        "on-tertiary-fixed": "#00164f",
+                        "on-secondary-fixed-variant": "#464746",
+                        "surface-container-low": "#fff0ee",
+                        "on-primary-fixed-variant": "#930001",
+                        "surface-tint": "#c00003",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dce1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#0042c3",
+                        "on-background": "#291714",
+                        "surface-container-highest": "#fedbd5",
+                        "on-primary-fixed": "#410000",
+                        "surface-container-high": "#ffe2dd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#e2e6ff",
+                        "secondary-fixed": "#e3e2e1",
+                        "secondary-fixed-dim": "#c7c6c5",
+                        "inverse-primary": "#ffb4a8",
+                        "on-tertiary-fixed-variant": "#003baf",
+                        "surface-bright": "#fff8f6",
+                        "on-secondary-container": "#626362",
+                        "on-surface-variant": "#5e3f3a",
+                        "tertiary-container": "#0057f9",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary": "#a40002"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "32px",
+                        "stack-lg": "48px",
+                        "section-padding": "120px",
+                        "stack-md": "24px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display": ["80px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(.33);
+                opacity: 0;
+            }
+
+            80%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-dot {
+            0% {
+                transform: scale(.8);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(.8);
+            }
+        }
+
+        .animate-pulse-ring {
+            animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .glass-nav {
+            background: rgba(251, 250, 249, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        .editorial-shadow {
+            box-shadow: 0 10px 40px rgba(209, 4, 5, 0.08);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fbfaf9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d10405;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- Sticky Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-primary/10 h-20 transition-all duration-300">
+        <div class="flex justify-between items-center h-full px-gutter max-w-container-max mx-auto">
+            <div class="flex items-center space-x-2">
+                <span
+                    class="text-headline-md font-display font-extrabold text-primary uppercase tracking-tighter">Kallolo</span>
+                <span class="text-label-caps text-primary/60 hidden md:block">Barbershop</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1"
+                    href="#home">Home</a>
+                <a class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors duration-300"
+                    href="#services">Services</a>
+                <a class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors duration-300"
+                    href="#gallery">Gallery</a>
+                <a class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors duration-300"
+                    href="#about">About</a>
+                <a class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors duration-300"
+                    href="#contact">Contact</a>
+            </div>
+            <a class="bg-primary-container text-on-primary px-8 py-3 rounded-[20px] font-label-caps text-label-caps hover:scale-105 active:scale-95 transition-all duration-300 flex items-center space-x-2"
+                href="https://wa.me/628123456789" target="_blank">
+                <span>Hubungi via WhatsApp</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden" id="home">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-primary/40 z-10 mix-blend-multiply"></div>
+            <div class="w-full h-full bg-cover bg-center scale-110"
+                data-alt="A cinematic, high-contrast photograph of a professional barber carefully detailing a customer's beard in an upscale, dimly lit barbershop. The lighting is dramatic and moody, focusing on the craftsmanship and sharp tools. The overall color palette is dominated by deep reds and crisp whites, following a luxury editorial style with high tonal depth and a sense of exclusive grooming tradition."
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZ_gkEcVPz4FtgiqVNFM-F6SXuzrSLxTCDMaWpqHSS69PTUk3qnnVxhzkAXbJG-nV1rQuXK3rSLdxoaaJrDdV6n1uI9OzwpONijMpZ5gessgs3JnUMHA0w4osmElG9-vOeRv1HWfXEkft3gDRbpEVoMbx_c7KJdbF_cfC5KqI0SkgWTO2-5EoY-f532tidCqdVHRRnvQlS6J7ySZv4bhpcYpX6IB9B5yX9wrM4kHHWRMN4kX3zxk_h')">
+            </div>
+        </div>
+        <div class="relative z-20 text-center px-gutter max-w-4xl mx-auto">
+            <span
+                class="inline-block px-4 py-1 bg-on-primary text-primary font-label-caps text-label-caps rounded-full mb-stack-md animate-fade-in">PREMIUM
+                MEN'S GROOMING</span>
+            <h1
+                class="font-display text-white text-[64px] md:text-[100px] leading-tight mb-stack-md uppercase italic tracking-tighter">
+                KALLOLO<br />HAIRCUT &amp; SHAVES</h1>
+            <p class="text-white text-body-lg font-body-lg max-w-2xl mx-auto mb-stack-lg opacity-90">Potongan rambut
+                modern, pelayanan profesional, dan pengalaman grooming premium untuk setiap pria.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-stack-md">
+                <a class="w-full md:w-auto bg-on-primary text-primary px-10 py-5 rounded-[20px] font-label-caps text-label-caps hover:scale-105 active:scale-95 transition-all flex items-center justify-center space-x-3 editorial-shadow"
+                    href="https://wa.me/628123456789">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span>Hubungi via WhatsApp</span>
+                </a>
+                <a class="w-full md:w-auto border-[1.5px] border-on-primary text-white px-10 py-5 rounded-[20px] font-label-caps text-label-caps hover:bg-on-primary hover:text-primary transition-all flex items-center justify-center"
+                    href="#services">
+                    <span>Lihat Layanan</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Quick Service Icons -->
+    <section class="py-section-padding bg-background">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-stack-lg">
+                <div class="group flex flex-col items-center space-y-stack-md cursor-pointer">
+                    <div
+                        class="w-24 h-24 rounded-full border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[40px] text-primary group-hover:text-white">content_cut</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-primary">Haircut</span>
+                </div>
+                <div class="group flex flex-col items-center space-y-stack-md cursor-pointer">
+                    <div
+                        class="w-24 h-24 rounded-full border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[40px] text-primary group-hover:text-white">face</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-primary">Beard Trim</span>
+                </div>
+                <div class="group flex flex-col items-center space-y-stack-md cursor-pointer">
+                    <div
+                        class="w-24 h-24 rounded-full border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[40px] text-primary group-hover:text-white">wash</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-primary">Hair Wash</span>
+                </div>
+                <div class="group flex flex-col items-center space-y-stack-md cursor-pointer">
+                    <div
+                        class="w-24 h-24 rounded-full border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[40px] text-primary group-hover:text-white">radar</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-primary">Shaving</span>
+                </div>
+                <div class="group flex flex-col items-center space-y-stack-md cursor-pointer">
+                    <div
+                        class="w-24 h-24 rounded-full border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[40px] text-primary group-hover:text-white">palette</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-primary">Hair Coloring</span>
+                </div>
+                <div class="group flex flex-col items-center space-y-stack-md cursor-pointer">
+                    <div
+                        class="w-24 h-24 rounded-full border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-[40px] text-primary group-hover:text-white">child_care</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-primary">Kids Haircut</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-section-padding bg-surface-container-lowest overflow-hidden" id="about">
+        <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <!-- Left: Photo Collage -->
+            <div class="relative flex gap-4 h-[600px]">
+                <div class="w-1/2 flex flex-col gap-4">
+                    <div class="h-2/3 rounded-[20px] bg-cover bg-center"
+                        data-alt="A sleek, minimalist interior of a premium barbershop. Off-white walls, deep red accents, and high-end barber chairs arranged neatly. The lighting is soft and ambient, creating an atmosphere of quiet luxury and professional mastery. Modern architectural lines and premium materials are visible in every corner."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7p0mg8GhFnHeW0M-2Egy_E7kdPID9rUXHl1jSzzb0ewJPlmsFc77tJzWagPhMVswfQtd_McCGDg160BvIDHcMsQZHtkN0_BhINp7P65QgFGDkhxDVzpqIBK5y6Dw9lN1B1W-WM0RfMzi0XimOxc1f1AVQJd_U83A37iGQDzhk9abwMwVm-wodaG77ckbg_thNsObBJ6Whs3Zww_TboAzHMMjVkOOTMrNaMLHNn9uMPivdb0AoRewp')">
+                    </div>
+                    <div class="h-1/3 rounded-[20px] bg-cover bg-center"
+                        data-alt="A close-up shot of professional barber tools neatly arranged on a white marble countertop. Vintage-style razors, scissors, and premium grooming products in elegant packaging. The color palette is high-contrast red and white, conveying professional precision and artistic heritage."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBsVL_SMHP_f4W33pfOl0qKbVDGCkYsfDibCU-HosG7V5jZxlf4rKEU5gCaphhQAkqz5M5CNPeX6qIf6Ks-v3HNIUIyDfY4eRIlCAuB5DozeruL8UqWE59QB7SPpty5oGhUbsbsFOs7j_Ne27pA2QN2J6yQbtBiNQkZHieNl8nJvXXd-wy20AiLIWTUdpj7G_pKCgcW8ztYrJZD7tLpaPS9ceuI89PGprXFszW4E1_75M3ZH1bj7Fwz')">
+                    </div>
+                </div>
+                <div class="w-1/2 pt-12 flex flex-col gap-4">
+                    <div class="h-1/3 rounded-[20px] bg-cover bg-center"
+                        data-alt="A candid, noir-style photograph of a barber concentrating while cutting hair. The image is mostly desaturated but features sharp red highlights on the barber's tools and apron. The mood is focused and artistic, emphasizing the craft of premium men's grooming."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD13MehTHnV0UMXCiz0rMKTvKrYJhaajqq1wtUW-SDkONxWEDkRPIoI3EX2aXDJLsZbQA4ablLk5oVh3CS34bcHMRXP0qFdU3OS52QfNLO8ZSzfw2DVeJDIjmvLabnToLuIi_mjI5SXG69ZrwY_w_yKTVbvJekY-8hVxCgxIaCUTYglGW81_6qiO6YQaT1U9SBt8YnRhR8MxhfxnmU1HlmHW3IODMHT3AfMyJzF-7N2dgg6ZyvewJ-S')">
+                    </div>
+                    <div class="h-2/3 rounded-[20px] bg-cover bg-center"
+                        data-alt="A stylish customer looking in a large mirror after a fresh haircut, smiling at the reflection of the barber who is finishing the look. The lighting is bright and inviting, showcasing the premium service and clean aesthetic of the shop. Red accents in the background pop against the white walls."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgZoxbxWSzqMhEhUcLRCO_UdXUUcKcTz9pacF97__ijDGBxHf-Opnj8Rs6UGPUxZrvB1hYWGQJP6K-a-lb68zB7bLba9Qyno4Ay_kMW3dkWzkWYmRB1AAW0wkLqf6zcWNPePnx6AGRJzOg2ubZiiMSNREJg_6DJDuz7DBhDYaJRqbFUNMueVuKX8HjTwoqTnm2db3DdCiaDQt0w32jaD9t9-44RRo1NNU-aco8_isq5sSDfXbvFzJr')">
+                    </div>
+                </div>
+            </div>
+            <!-- Right: Content -->
+            <div class="space-y-stack-lg">
+                <div class="space-y-stack-md">
+                    <span class="font-label-caps text-label-caps text-primary">LEGACY OF GROOMING</span>
+                    <h2 class="font-display font-bold text-headline-lg text-primary uppercase">Tentang Kallolo
+                        Barbershop</h2>
+                    <p class="text-body-lg text-secondary">Sejak tahun 2014, Kallolo Barbershop telah menjadi destinasi
+                        utama pria yang menghargai ketelitian dan kualitas. Kami bukan sekadar memotong rambut; kami
+                        merawat identitas Anda dengan sentuhan profesional.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-stack-lg">
+                    <div class="border-l-2 border-primary pl-6 py-2">
+                        <div class="font-display font-extrabold text-[40px] text-primary">10+</div>
+                        <div class="font-label-caps text-label-caps text-secondary">Tahun Pengalaman</div>
+                    </div>
+                    <div class="border-l-2 border-primary pl-6 py-2">
+                        <div class="font-display font-extrabold text-[40px] text-primary">5000+</div>
+                        <div class="font-label-caps text-label-caps text-secondary">Pelanggan Puas</div>
+                    </div>
+                    <div class="border-l-2 border-primary pl-6 py-2">
+                        <div class="font-display font-extrabold text-[40px] text-primary">8</div>
+                        <div class="font-label-caps text-label-caps text-secondary">Barber Profesional</div>
+                    </div>
+                    <div class="border-l-2 border-primary pl-6 py-2">
+                        <div class="font-display font-extrabold text-[40px] text-primary">4.9★</div>
+                        <div class="font-label-caps text-label-caps text-secondary">Google Rating</div>
+                    </div>
+                </div>
+                <button
+                    class="bg-primary text-white px-10 py-4 rounded-[20px] font-label-caps text-label-caps hover:scale-105 transition-all shadow-lg shadow-primary/20">
+                    Selengkapnya
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Services & Harga -->
+    <section class="py-section-padding bg-background" id="services">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="text-center mb-section-padding">
+                <span class="font-label-caps text-label-caps text-primary">HARGA &amp; PELAYANAN</span>
+                <h2 class="font-display font-bold text-headline-lg text-primary uppercase mt-stack-sm">Menu Grooming
+                    Kami</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-lg">
+                <!-- Service Card 1 -->
+                <div
+                    class="bg-surface-container-lowest border border-primary/10 p-10 rounded-[20px] editorial-shadow hover:border-primary transition-all duration-300 flex flex-col group">
+                    <div
+                        class="w-16 h-16 bg-primary/5 rounded-full flex items-center justify-center mb-stack-md group-hover:bg-primary transition-colors">
+                        <span class="material-symbols-outlined text-primary group-hover:text-white">content_cut</span>
+                    </div>
+                    <h3 class="font-headline-md text-primary mb-2">Haircut Classic</h3>
+                    <div class="font-display font-extrabold text-2xl text-primary mb-4">Rp 35.000</div>
+                    <p class="text-secondary mb-6 flex-grow">Potongan rambut standar dengan teknik layering klasik untuk
+                        tampilan rapi dan timeless.</p>
+                    <div class="flex items-center space-x-4 mb-8 text-secondary/60 font-label-caps text-xs">
+                        <span class="flex items-center"><span
+                                class="material-symbols-outlined mr-1 text-sm">schedule</span> 45 Menit</span>
+                    </div>
+                    <a class="w-full py-4 text-center border border-primary text-primary font-label-caps text-label-caps rounded-[18px] hover:bg-primary hover:text-white transition-all"
+                        href="https://wa.me/628123456789">Chat WhatsApp</a>
+                </div>
+                <!-- Service Card 2 -->
+                <div
+                    class="bg-surface-container-lowest border border-primary/10 p-10 rounded-[20px] editorial-shadow hover:border-primary transition-all duration-300 flex flex-col group">
+                    <div
+                        class="w-16 h-16 bg-primary/5 rounded-full flex items-center justify-center mb-stack-md group-hover:bg-primary transition-colors">
+                        <span class="material-symbols-outlined text-primary group-hover:text-white">radar</span>
+                    </div>
+                    <h3 class="font-headline-md text-primary mb-2">Royal Shaving</h3>
+                    <div class="font-display font-extrabold text-2xl text-primary mb-4">Rp 50.000</div>
+                    <p class="text-secondary mb-6 flex-grow">Pengalaman mencukur premium menggunakan handuk hangat dan
+                        produk pelembab berkualitas tinggi.</p>
+                    <div class="flex items-center space-x-4 mb-8 text-secondary/60 font-label-caps text-xs">
+                        <span class="flex items-center"><span
+                                class="material-symbols-outlined mr-1 text-sm">schedule</span> 30 Menit</span>
+                    </div>
+                    <a class="w-full py-4 text-center border border-primary text-primary font-label-caps text-label-caps rounded-[18px] hover:bg-primary hover:text-white transition-all"
+                        href="https://wa.me/628123456789">Chat WhatsApp</a>
+                </div>
+                <!-- Service Card 3 -->
+                <div
+                    class="bg-surface-container-lowest border border-primary/10 p-10 rounded-[20px] editorial-shadow hover:border-primary transition-all duration-300 flex flex-col group">
+                    <div
+                        class="w-16 h-16 bg-primary/5 rounded-full flex items-center justify-center mb-stack-md group-hover:bg-primary transition-colors">
+                        <span class="material-symbols-outlined text-primary group-hover:text-white">auto_awesome</span>
+                    </div>
+                    <h3 class="font-headline-md text-primary mb-2">The Gentleman Package</h3>
+                    <div class="font-display font-extrabold text-2xl text-primary mb-4">Rp 75.000</div>
+                    <p class="text-secondary mb-6 flex-grow">Paket lengkap Haircut, Shaving, dan Massage wajah untuk
+                        relaksasi maksimal dan gaya sempurna.</p>
+                    <div class="flex items-center space-x-4 mb-8 text-secondary/60 font-label-caps text-xs">
+                        <span class="flex items-center"><span
+                                class="material-symbols-outlined mr-1 text-sm">schedule</span> 75 Menit</span>
+                    </div>
+                    <a class="w-full py-4 text-center border border-primary text-primary font-label-caps text-label-caps rounded-[18px] hover:bg-primary hover:text-white transition-all"
+                        href="https://wa.me/628123456789">Chat WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Gallery Section -->
+    <section class="py-section-padding bg-surface-container-lowest" id="gallery">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="text-center mb-stack-lg">
+                <span class="font-label-caps text-label-caps text-primary">INSPIRASI GAYA</span>
+                <h2 class="font-display font-bold text-headline-lg text-primary uppercase mt-stack-sm">Galeri Karya Kami
+                </h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative group overflow-hidden rounded-[20px] h-80">
+                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                        data-alt="A perfectly executed skin fade haircut on a male model. The hair on top is styled with high-hold pomade for a sharp, modern look. The image is high-contrast white and red, following a premium editorial aesthetic. The background is a minimalist studio setting."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBEdzz__bESwvvOuoNS23hob9UK1rg1mPcqu1eAfH9xTa_Hu9sJ_oBY_aQnnLVmo3yVxUNk0IbK8XPnlj2ue50yUCHsE6wu9p42x7Mg4pWD2txqg_SdaoNB1RrYhYHyHiaX-eStYPbzlACd7zivoIpsLrCWnanDe6Rz9wRlL1IbJCmMRxxXhuFBBI6YGaYVL8hsb9jNSVMMzDYbaN0tTpXtMpRCzaPuQt8BcV7HBciwt6b-URqD6aPI')">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-[20px] h-80 md:col-span-2">
+                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                        data-alt="A barber's hands using a traditional straight razor to clean the edges of a customer's beard. The lighting is focused and dramatic, capturing the steam from a hot towel in the background. High-tonal depth with red and white dominance, emphasizing the premium grooming experience."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwrhjMlAE6BKGie2qLQQNU_2EAD8IWy59l0AefZXQ1S4JnF94PDxADgAqXLvzwmZZt5VYNMKCUB0TSNepw5DjR3gH4o_Xg30rLvk4roMYRFbc46CKj91WfaS_-Saf2KzOYPf9r2TNcaXHs5LOaSJuVHLHwsZ935Bhkl1Z_Ss9D05IkGSEBgmi1Kwp4rwypFzba2QRhu113CQVoOKRimYU53B2iBTgS6Xcy9Mmh5lCZ5tjCSSuPzeON')">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-[20px] h-80">
+                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                        data-alt="A close-up of a stylish pompadour hairstyle with deep red lighting effects accentuating the texture of the hair. The image is clean and minimalist, showing professional styling skills in an upscale barbershop environment."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYgTXxuJ8QQkjCGbkujCLMoTW19Fzl5c0pLQ_0fCPhgNpsickmieofy5W1_9Dut1mnDvp59Tsbm_sbQC1NiyylmqzaG-3ZRQ4im0Oo6Nv5SFtU3gjvd-Shp-nFa1oUN5fSXdsx-V-BLHazUaFK9XkxUqqnVCOKFfllsZ6Pg_zTP_TdjaVE7n6WEf5qLkIinhUdPy4PzOYAltCb-9lkEJ0RrTqlXhW-v1htahA2GJLN1rG61TrUqt2l')">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-[20px] h-80 md:col-span-2">
+                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                        data-alt="An interior shot of the Kallolo Barbershop showing multiple barber stations at work. Customers are being pampered with shaves and haircuts. The shop is brightly lit with white lights, but red leather chairs and decor create a strong brand identity. High-key modern aesthetic."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDF9Rcq3tTVzYKdSUj-CDIjLKYx_Yg2HlSabZ5vgGWAQ7nDFx2zez26Q7NqH0jKluEfjjRZPDvd797-9O0HMQsgAEmuMLFXb_PC2DjawiUJTmle3EfXeSFnO1xXXQtWEVCEm3ny_6Du4WB4yQDkVpZLgrHS7mEjsvhHVwcWOFAnebWrI2GEiEhwZfh5gfGGAufoA4SaLp7EwzhwgnGYCodT5SHCX0wR4by-tIFyB6G_cOLUq_8js9MW')">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-[20px] h-80">
+                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                        data-alt="A young boy getting a trendy haircut at Kallolo Barbershop. He is smiling while the barber works on his hair. The image captures the family-friendly yet premium nature of the shop, maintaining the red and white color scheme."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdHw5Ri2br-IRAruqju3FouMbocr6QXNCUTW6rYz0CfauJYx_lhO-U3gLBRY5kNHMlhOl00_L2L7nhgcYCvc_6DULQV4Egpm1CQOfvLNKSejPf-hLDmp_zK5Ug9nf3ZY_Zpt4HXagGjzYjkU-JTiioT6zZEGhQOXsczi0ELQ5vKyDSdn2R8cjuZLGYAU2JIl_ohwdhk-VqnGaWey8-zw1-hDTKPujF8dwbAgdavOELc4X57H2CeH3m')">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-[20px] h-80">
+                    <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                        data-alt="Professional grooming product display on a glass shelf. Tubs of clay, pomade, and bottles of beard oil neatly aligned. The lighting makes the red logo on the products pop against the clean white backgrounds. Exclusive and premium feel."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2ffNaGkRtrVVf_UvQqhmcra6SWVZjcHBV9fVpBOtLd7O6jc2W66qOk-oTrHguEWs2ytwlftB9HVAVFxI3Quny42P5iOa3qu3_-0GVy0zZ6TD3FaNW3DaOjqeKuFAWYMVGdf5EqZstpYmD4Dz8jXXN3-9iCfhZPdpDTUKwJaB3mnjBi1DTxbCktwdFAwrMvkom5Ud4GVZhpuvPm0z8VnXxHm_esDdvvki8-Rgc9OOoGni-crftukdL')">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-white text-5xl">visibility</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="py-section-padding bg-background" id="contact">
+        <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <!-- Left: Map -->
+            <div class="h-[500px] rounded-[20px] overflow-hidden editorial-shadow border border-primary/10">
+                <div class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
+                    data-location="Jakarta"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-H9S3Qt2PezeqAPOTrrciMfMDtV-wdtncUnXeS90-4ikYLMGdV0hvVZ05zMCGPYIqboY6yaprqWgcgD4xjjVxQDTr2IIWhFuJ6C--vKdYIoqv9aVwmULh6AkQqRMO3LnQJKTz_7pPJYh4e5fo-1A_LMVfiRLa66dzLcdmSRzzbxWnIOt3xpcFZPg3KmOzxKvAKM4TnwN7jVDSB3q0z6ixAo0yJZ6bNXMSQPN2MHIfMBDVXk7Upovj')">
+                    <!-- Placeholder for Map -->
+                    <div class="w-full h-full bg-surface-container flex items-center justify-center">
+                        <div class="text-center">
+                            <span class="material-symbols-outlined text-primary text-6xl mb-4">location_on</span>
+                            <p class="text-primary font-label-caps">Map Placeholder: Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right: Details -->
+            <div class="flex flex-col justify-center space-y-stack-lg">
+                <div>
+                    <span class="font-label-caps text-label-caps text-primary">KUNJUNGI KAMI</span>
+                    <h2 class="font-display font-bold text-headline-lg text-primary uppercase mt-stack-sm">Temukan
+                        Lokasi</h2>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-6">
+                        <span class="material-symbols-outlined text-primary text-3xl">map</span>
+                        <div>
+                            <p class="font-label-caps text-label-caps text-primary mb-1">ALAMAT</p>
+                            <p class="text-secondary">Jl. Premium Grooming No. 12, Kebayoran Baru, Jakarta Selatan,
+                                12110</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <span class="material-symbols-outlined text-primary text-3xl">call</span>
+                        <div>
+                            <p class="font-label-caps text-label-caps text-primary mb-1">HUBUNGI</p>
+                            <p class="text-secondary">+62 21 555 1234<br />+62 812 3456 789 (WhatsApp)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+                        <div>
+                            <p class="font-label-caps text-label-caps text-primary mb-1">JAM OPERASIONAL</p>
+                            <p class="text-secondary">Senin - Sabtu: 09.00 - 21.00<br />Minggu: 10.00 - 18.00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex space-x-4 pt-4">
+                    <a class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                        href="#">
+                        <span class="font-bold">IG</span>
+                    </a>
+                    <a class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                        href="#">
+                        <span class="font-bold">FB</span>
+                    </a>
+                    <a class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                        href="#">
+                        <span class="font-bold">TK</span>
+                    </a>
+                </div>
+                <a class="w-full md:w-max bg-primary text-white px-12 py-5 rounded-[20px] font-label-caps text-label-caps flex items-center justify-center space-x-4 hover:scale-105 transition-all"
+                    href="https://wa.me/628123456789">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span>HUBUNGI VIA WHATSAPP</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-primary py-section-padding text-white">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center mb-stack-lg border-b border-white/10 pb-stack-lg">
+                <div class="mb-stack-md md:mb-0">
+                    <span class="text-[40px] font-display font-extrabold uppercase tracking-tighter">KALLOLO</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-8 font-label-caps text-label-caps opacity-80">
+                    <a class="hover:opacity-100 hover:underline" href="#">Privacy Policy</a>
+                    <a class="hover:opacity-100 hover:underline" href="#">Terms of Service</a>
+                    <a class="hover:opacity-100 hover:underline" href="#">Booking Policy</a>
+                    <a class="hover:opacity-100 hover:underline" href="#">Career</a>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center opacity-60 font-body-md text-sm">
+                <p>© 2024 Kallolo Barbershop. Premium Men's Grooming.</p>
+                <p>Crafted for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-10 right-10 z-50">
+        <div class="relative flex items-center justify-center">
+            <div class="absolute w-16 h-16 bg-primary rounded-full animate-pulse-ring"></div>
+            <a class="relative z-10 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform group"
+                href="https://wa.me/628123456789" target="_blank">
+                <span class="material-symbols-outlined text-white text-3xl">chat</span>
+                <span
+                    class="absolute right-full mr-4 bg-white text-primary px-4 py-2 rounded-lg font-label-caps text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity editorial-shadow">Book
+                    Now</span>
+            </a>
+        </div>
+    </div>
+    <script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('h-16', 'shadow-md');
+                nav.classList.remove('h-20');
+            } else {
+                nav.classList.remove('h-16', 'shadow-md');
+                nav.classList.add('h-20');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
