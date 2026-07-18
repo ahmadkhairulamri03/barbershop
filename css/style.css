@@ -1,0 +1,15 @@
+/* Kallolo Barbershop Master Stylesheet */
+
+@import 'variables.css';
+@import 'reset.css';
+@import 'global.css';
+@import 'animations.css';
+@import 'navbar.css';
+@import 'hero.css';
+@import 'quick-services.css';
+@import 'about.css';
+@import 'services.css';
+@import 'gallery.css';
+@import 'contact.css';
+@import 'footer.css';
+@import 'responsive.css';

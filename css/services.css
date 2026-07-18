@@ -1,0 +1,153 @@
+/* Services Section */
+.services {
+    padding: var(--spacing-20) 0;
+    background-color: var(--bg-darker);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.services__header {
+    text-align: center;
+    margin-bottom: var(--spacing-16);
+}
+
+.services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-8);
+}
+
+/* Service Card Styles */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-8);
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--transition-normal), transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* Accent top border on hover */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transition: transform var(--transition-normal);
+    transform-origin: left;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(209, 4, 5, 0.4);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.service-card__icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(209, 4, 5, 0.1);
+    border: 1px solid rgba(209, 4, 5, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-6);
+    transition: background-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.service-card:hover class .service-card__icon-wrapper,
+.service-card:hover .service-card__icon-wrapper {
+    background-color: var(--primary);
+    transform: scale(1.1);
+}
+
+.service-card__icon {
+    font-size: 28px !important;
+    color: var(--primary);
+    transition: color var(--transition-normal);
+}
+
+.service-card:hover .service-card__icon {
+    color: var(--accent);
+}
+
+.service-card__title {
+    font-size: var(--font-xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-2);
+}
+
+.service-card__price {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: var(--spacing-4);
+}
+
+.service-card__description {
+    font-size: var(--font-sm);
+    color: var(--accent-muted);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-6);
+    flex-grow: 1;
+}
+
+.service-card__meta {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+}
+
+.service-card__meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-xs);
+    font-weight: 600;
+    color: var(--accent-muted);
+}
+
+.service-card__meta-icon {
+    font-size: 16px !important;
+    color: var(--primary);
+}
+
+.service-card__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3) var(--spacing-6);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    text-align: center;
+    background-color: transparent;
+    color: var(--accent);
+}
+
+.service-card:hover .service-card__button {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: var(--accent);
+}
+
+.service-card__button:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}

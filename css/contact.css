@@ -1,0 +1,178 @@
+/* Contact Section */
+.contact {
+    padding: var(--spacing-20) 0;
+    background-color: var(--bg-darker);
+    border-top: 1px solid var(--border-color);
+}
+
+.contact__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-16);
+    align-items: center;
+}
+
+/* Map Styling */
+.contact__map {
+    height: 480px;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact__map-inner {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    filter: grayscale(60%) contrast(1.2);
+    transition: filter var(--transition-normal);
+}
+
+.contact__map:hover .contact__map-inner {
+    filter: grayscale(20%) contrast(1.1);
+}
+
+.contact__map-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.contact__map-placeholder > div {
+    background-color: rgba(13, 13, 13, 0.9);
+    padding: var(--spacing-6) var(--spacing-8);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--primary);
+    backdrop-filter: blur(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact__map-icon {
+    font-size: 40px !important;
+    color: var(--primary);
+    margin-bottom: var(--spacing-2);
+    animation: map-bounce 2s infinite ease-in-out;
+}
+
+.contact__map-text {
+    font-size: var(--font-sm);
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Contact Details */
+.contact__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+}
+
+.contact__info-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+}
+
+.contact__info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-4);
+}
+
+.contact__info-icon {
+    font-size: 28px !important;
+    color: var(--primary);
+    margin-top: 2px;
+}
+
+.contact__info-label {
+    font-size: var(--font-xs);
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+}
+
+.contact__info-text {
+    font-size: var(--font-sm);
+    color: var(--accent-muted);
+    line-height: 1.6;
+}
+
+/* Social Icons */
+.contact__socials {
+    display: flex;
+    gap: var(--spacing-4);
+}
+
+.contact__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    color: var(--accent-muted);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact__social-link:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+}
+
+/* CTA Button */
+.contact__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-4) var(--spacing-8);
+    background-color: var(--primary);
+    color: var(--accent);
+    font-size: var(--font-sm);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    align-self: flex-start;
+}
+
+.contact__button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.contact__button .material-symbols-outlined {
+    font-size: 20px !important;
+}
+
+@keyframes map-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}

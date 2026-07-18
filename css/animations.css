@@ -1,0 +1,51 @@
+/* Animations & Transitions */
+
+/* Fade In Animation */
+.animate-fade-in {
+    animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* WhatsApp Floating Pulse Ring */
+.animate-pulse-ring {
+    animation: pulseRing 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Scroll Reveal Classes (Hook for potential Scroll Observer JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.reveal-visible,
+.reveal.active,
+/* Fallback if JS is disabled or not loaded, we can show them under certain conditions or automatically */
+.reveal--active {
+    opacity: 1;
+    transform: translateY(0);
+}

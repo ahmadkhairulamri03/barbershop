@@ -1,0 +1,131 @@
+/* About Section */
+.about {
+    padding: var(--spacing-20) 0;
+    background-color: var(--bg-dark);
+}
+
+.about__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--spacing-16);
+    align-items: center;
+}
+
+/* Asymmetric Collage Layout */
+.about__collage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6);
+}
+
+.about__collage-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+}
+
+.about__collage-col--pt {
+    padding-top: var(--spacing-12);
+}
+
+.about__collage-img {
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    filter: grayscale(30%);
+    transition: filter var(--transition-normal), transform var(--transition-normal);
+}
+
+.about__collage-img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.about__collage-img--large {
+    height: 320px;
+}
+
+.about__collage-img--small {
+    height: 200px;
+}
+
+/* Content Area */
+.about__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.about__header {
+    margin-bottom: var(--spacing-8);
+}
+
+.about__description {
+    font-size: var(--font-base);
+    color: var(--accent-muted);
+    line-height: 1.7;
+    margin-top: var(--spacing-4);
+}
+
+/* Stats Grid */
+.about__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6);
+    width: 100%;
+    margin-bottom: var(--spacing-8);
+}
+
+.about__stat-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-6);
+    transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.about__stat-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.about__stat-value {
+    font-size: var(--font-3xl);
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: var(--spacing-2);
+}
+
+.about__stat-label {
+    font-size: var(--font-xs);
+    font-weight: 700;
+    color: var(--accent-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Button */
+.about__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4) var(--spacing-8);
+    background-color: var(--primary);
+    color: var(--accent);
+    font-size: var(--font-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.about__button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}

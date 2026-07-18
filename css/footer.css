@@ -1,0 +1,60 @@
+/* Footer Styles */
+.footer {
+    padding: var(--spacing-16) 0 var(--spacing-12);
+    background-color: var(--bg-darker);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-8);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-8);
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+}
+
+.footer__brand {
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.footer__logo-text {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.03em;
+}
+
+.footer__links {
+    display: flex;
+    gap: var(--spacing-8);
+    flex-wrap: wrap;
+}
+
+.footer__link {
+    font-size: var(--font-sm);
+    font-weight: 600;
+    color: var(--accent-muted);
+    transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+    color: var(--primary);
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-xs);
+    color: rgba(251, 250, 249, 0.4);
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+}
+
+.footer__bottom p {
+    font-weight: 500;
+}
