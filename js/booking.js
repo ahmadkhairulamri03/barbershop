@@ -352,25 +352,27 @@ export function initBooking() {
         
         const statusPembayaran = paymentVal.includes('Cash') ? "Belum Dibayar" : "Menunggu Verifikasi";
 
-        const bookingData = {
-            namaPelanggan: nameVal,
-            nomorWhatsApp: waVal,
-            layanan: serviceName,
-            harga: priceVal,
-            durasi: currentDurationMinutes,
-            tanggal: dateVal,
-            jamMulai: timeStr,
-            jamSelesai: endTimeStr,
-            capster: capsterVal,
-            metodePembayaran: paymentVal,
-            statusPembayaran: statusPembayaran
-        };
+        const formData = new FormData();
+        formData.append('namaPelanggan', nameVal);
+        formData.append('nomorWhatsApp', waVal);
+        formData.append('layanan', serviceName);
+        formData.append('harga', priceVal);
+        formData.append('durasi', currentDurationMinutes);
+        formData.append('tanggal', dateVal);
+        formData.append('jamMulai', timeStr);
+        formData.append('jamSelesai', endTimeStr);
+        formData.append('capster', capsterVal);
+        formData.append('metodePembayaran', paymentVal);
+        formData.append('statusPembayaran', statusPembayaran);
+
+        if (paymentVal.includes('Transfer') && proofInput.files.length > 0) {
+            formData.append('buktiTransfer', proofInput.files[0]);
+        }
 
         try {
             const res = await fetch('backend/booking.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(bookingData)
+                body: formData
             });
             const result = await res.json();
 

@@ -139,6 +139,18 @@ try {
         /* Loader */
         .loader { display: none; width: 14px; height: 14px; border: 2px solid #fff; border-bottom-color: transparent; border-radius: 50%; display: inline-block; box-sizing: border-box; animation: rotation 1s linear infinite; }
         @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Preview Image Modal */
+        .preview-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .preview-modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .preview-modal-card { background: #fff; width: 95%; max-width: 800px; border-radius: 8px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: translateY(-20px); transition: transform 0.3s; display: flex; flex-direction: column; max-height: 95vh; }
+        .preview-modal-overlay.active .preview-modal-card { transform: translateY(0); }
+        .preview-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+        .preview-header h2 { margin: 0; font-size: 18px; color: #333; }
+        .preview-body { flex: 1; overflow: auto; text-align: center; background: #f9f9f9; padding: 10px; border-radius: 4px; }
+        .preview-body img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+        .btn-close-preview { background: #d10405; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-close-preview:hover { background: #a80304; }
     </style>
 </head>
 <body>
@@ -204,6 +216,7 @@ try {
                         <th>Layanan</th>
                         <th>Capster</th>
                         <th>Pembayaran</th>
+                        <th>Bukti Transfer</th>
                         <th>S. Booking</th>
                         <th>Aksi</th>
                     </tr>
@@ -228,6 +241,15 @@ try {
                         <td>
                             <?= ucfirst($b['payment_method']) ?><br>
                             <span class="badge badge-<?= $b['payment_status'] ?>" id="pstatus-badge-<?= $b['id'] ?>"><?= ucfirst($b['payment_status']) ?></span>
+                        </td>
+                        <td>
+                            <?php if ($b['payment_method'] === 'transfer' && $b['payment_proof']): ?>
+                                <button type="button" style="background:none; border:none; color:#d10405; font-weight:bold; font-size:12px; cursor:pointer; padding:0; text-decoration:underline;" onclick="openPreviewModal('../<?= htmlspecialchars($b['payment_proof']) ?>')">Lihat Bukti</button>
+                            <?php elseif ($b['payment_method'] === 'transfer'): ?>
+                                <span style="color:#999; font-size:12px;">Bukti belum tersedia</span>
+                            <?php else: ?>
+                                <span style="color:#999; font-size:12px;">Tidak ada bukti</span>
+                            <?php endif; ?>
                         </td>
                         <td>
                             <span class="badge badge-<?= $b['booking_status'] ?>" id="bstatus-badge-<?= $b['id'] ?>"><?= ucfirst($b['booking_status']) ?></span>
@@ -262,6 +284,7 @@ try {
                 <div class="detail-row"><span>Harga & Durasi</span><span id="m_price"></span></div>
                 <div class="detail-row"><span>Capster</span><span id="m_capster"></span></div>
                 <div class="detail-row"><span>Metode Bayar</span><span id="m_payment"></span></div>
+                <div class="detail-row"><span>Bukti Transfer</span><span id="m_proof"></span></div>
                 <div class="detail-row"><span>Waktu Dibuat</span><span id="m_created"></span></div>
             </div>
             
@@ -293,9 +316,34 @@ try {
         </div>
     </div>
 
+    <!-- Modal Preview Gambar -->
+    <div class="preview-modal-overlay" id="previewModal">
+        <div class="preview-modal-card">
+            <div class="preview-header">
+                <h2>Preview Bukti Transfer</h2>
+                <button class="btn-close-preview" onclick="closePreviewModal()">Tutup / Close</button>
+            </div>
+            <div class="preview-body">
+                <img id="previewImage" src="" alt="Bukti Transfer">
+            </div>
+        </div>
+    </div>
+
     <script>
         let currentBookingId = null;
         const modal = document.getElementById('detailModal');
+        const previewModal = document.getElementById('previewModal');
+        const previewImage = document.getElementById('previewImage');
+
+        function openPreviewModal(imgUrl) {
+            previewImage.src = imgUrl;
+            previewModal.classList.add('active');
+        }
+
+        function closePreviewModal() {
+            previewModal.classList.remove('active');
+            previewImage.src = '';
+        }
 
         function formatRupiah(number) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
@@ -313,6 +361,17 @@ try {
             document.getElementById('m_payment').textContent = data.payment_method;
             document.getElementById('m_created').textContent = data.created_at;
             
+            const proofSpan = document.getElementById('m_proof');
+            if (data.payment_method === 'transfer') {
+                if (data.payment_proof) {
+                    proofSpan.innerHTML = `<button type="button" onclick="openPreviewModal('../${data.payment_proof}')" style="background:none; border:none; color:#d10405; font-weight:bold; cursor:pointer; padding:0; text-decoration:underline;">Tampilkan Bukti Gambar Penuh</button><br><img src="../${data.payment_proof}" style="max-width:100%; margin-top:10px; border-radius:4px; border:1px solid #ddd; cursor:pointer;" onclick="openPreviewModal('../${data.payment_proof}')">`;
+                } else {
+                    proofSpan.textContent = 'Bukti belum tersedia';
+                }
+            } else {
+                proofSpan.textContent = 'Tidak ada bukti';
+            }
+
             document.getElementById('m_bstatus_select').value = data.booking_status;
             document.getElementById('m_pstatus_select').value = data.payment_status;
 

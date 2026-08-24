@@ -24,7 +24,6 @@ if ($method === 'GET') {
         $sql = "SELECT id, booking_code, booking_date as date, start_time as startTime, end_time as endTime, capster_name as capster FROM bookings";
         $params = [];
         
-        // Optional filter for efficiency
         if ($date) {
             $sql .= " WHERE booking_date = :date AND booking_status != 'cancelled'";
             $params[':date'] = $date;
@@ -44,18 +43,24 @@ if ($method === 'GET') {
 } elseif ($method === 'POST') {
     // Create new booking
     try {
-        $input = json_decode(file_get_contents('php://input'), true);
-        
-        if (!$input) {
+        // We now expect FormData, so we read from $_POST and $_FILES
+        if (empty($_POST)) {
             http_response_code(400);
             echo json_encode(["status" => "error", "message" => "Data kosong atau tidak valid"]);
             exit;
         }
 
-        $dateVal = $input['tanggal'];
-        $timeStr = $input['jamMulai'];
-        $endTimeStr = $input['jamSelesai'];
-        $capsterVal = $input['capster'];
+        $dateVal = $_POST['tanggal'] ?? '';
+        $timeStr = $_POST['jamMulai'] ?? '';
+        $endTimeStr = $_POST['jamSelesai'] ?? '';
+        $capsterVal = $_POST['capster'] ?? '';
+        $paymentVal = $_POST['metodePembayaran'] ?? '';
+        
+        if (!$dateVal || !$timeStr || !$endTimeStr || !$capsterVal) {
+            http_response_code(400);
+            echo json_encode(["status" => "error", "message" => "Data wajib tidak lengkap"]);
+            exit;
+        }
 
         // SERVER-SIDE VALIDATION: Check conflicts
         $stmtCheck = $pdo->prepare("SELECT start_time, end_time FROM bookings WHERE booking_date = :date AND capster_name = :capster AND booking_status != 'cancelled'");
@@ -74,36 +79,90 @@ if ($method === 'GET') {
         }
 
         // Generate Booking ID (KLL-XXXX)
-        // (In real apps, use a loop to ensure true uniqueness against DB)
         $bookingId = 'KLL-' . rand(1000, 9999);
+        
+        // Handle Upload jika Transfer
+        $paymentProofPath = null;
+        $isTransfer = stripos($paymentVal, 'transfer') !== false;
+
+        if ($isTransfer) {
+            if (!isset($_FILES['buktiTransfer']) || $_FILES['buktiTransfer']['error'] !== UPLOAD_ERR_OK) {
+                http_response_code(400);
+                echo json_encode(["status" => "error", "message" => "Bukti transfer wajib diupload"]);
+                exit;
+            }
+
+            $file = $_FILES['buktiTransfer'];
+            
+            // Validasi File
+            $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            $allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+            
+            $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mimeType = finfo_file($fileInfo, $file['tmp_name']);
+            finfo_close($fileInfo);
+
+            $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+
+            if (!in_array($mimeType, $allowedMimeTypes) || !in_array($ext, $allowedExts)) {
+                http_response_code(400);
+                echo json_encode(["status" => "error", "message" => "Format file tidak didukung. Gunakan JPG, PNG, atau WEBP."]);
+                exit;
+            }
+
+            // Max 2MB
+            if ($file['size'] > 2 * 1024 * 1024) {
+                http_response_code(400);
+                echo json_encode(["status" => "error", "message" => "Ukuran file maksimal 2MB."]);
+                exit;
+            }
+
+            // Generate nama file unik
+            $newFileName = 'proof_' . $bookingId . '_' . time() . '.' . $ext;
+            $uploadDir = __DIR__ . '/uploads/';
+            
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $destination = $uploadDir . $newFileName;
+            
+            if (!move_uploaded_file($file['tmp_name'], $destination)) {
+                http_response_code(500);
+                echo json_encode(["status" => "error", "message" => "Gagal menyimpan bukti transfer."]);
+                exit;
+            }
+            
+            $paymentProofPath = 'backend/uploads/' . $newFileName; // Relative path for frontend/admin
+        }
 
         $stmtInsert = $pdo->prepare("
             INSERT INTO bookings (
                 booking_code, customer_name, whatsapp, service_name, price, duration_minutes,
-                booking_date, start_time, end_time, capster_name, payment_method, payment_status, booking_status
+                booking_date, start_time, end_time, capster_name, payment_method, payment_status, booking_status, payment_proof
             ) VALUES (
                 :code, :name, :wa, :service, :price, :duration,
-                :bdate, :start, :end, :capster, :payment, :pstatus, :bstatus
+                :bdate, :start, :end, :capster, :payment, :pstatus, :bstatus, :proof
             )
         ");
 
-        // Clean up price string to get number only
-        $cleanPrice = preg_replace("/[^0-9]/", "", $input['harga']);
+        $cleanPrice = preg_replace("/[^0-9]/", "", $_POST['harga'] ?? '0');
 
         $stmtInsert->execute([
             ':code' => $bookingId,
-            ':name' => $input['namaPelanggan'],
-            ':wa' => $input['nomorWhatsApp'],
-            ':service' => $input['layanan'],
+            ':name' => $_POST['namaPelanggan'] ?? '',
+            ':wa' => $_POST['nomorWhatsApp'] ?? '',
+            ':service' => $_POST['layanan'] ?? '',
             ':price' => $cleanPrice,
-            ':duration' => $input['durasi'],
+            ':duration' => $_POST['durasi'] ?? 0,
             ':bdate' => $dateVal,
             ':start' => $timeStr,
             ':end' => $endTimeStr,
             ':capster' => $capsterVal,
-            ':payment' => (stripos($input['metodePembayaran'], 'cash') !== false) ? 'cash' : 'transfer',
+            ':payment' => $isTransfer ? 'transfer' : 'cash',
             ':pstatus' => 'pending', 
-            ':bstatus' => 'pending' 
+            ':bstatus' => 'pending',
+            ':proof' => $paymentProofPath
         ]);
 
         echo json_encode([
@@ -113,7 +172,7 @@ if ($method === 'GET') {
         ]);
     } catch(PDOException $e) {
         http_response_code(500);
-        echo json_encode(["status" => "error", "message" => $e->getMessage()]);
+        echo json_encode(["status" => "error", "message" => "Database error: " . $e->getMessage()]);
     }
 } else {
     http_response_code(405);
