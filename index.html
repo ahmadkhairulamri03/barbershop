@@ -12,6 +12,7 @@
     
     <!-- CSS Files -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/booking.css" />
 </head>
 
 <body>
@@ -166,7 +167,7 @@
                             <span class="material-symbols-outlined service-card__meta-icon">schedule</span> 45 Menit
                         </div>
                     </div>
-                    <a class="service-card__button" href="https://wa.me/628123456789">Chat WhatsApp</a>
+                    <button class="service-card__button btn-book-now" data-name="Haircut Classic" data-price="35000" data-price-formatted="Rp 35.000" data-duration="45 Menit" data-duration-minutes="45">Booking Sekarang</button>
                 </article>
                 <!-- Service Card 2 -->
                 <article class="service-card">
@@ -181,7 +182,7 @@
                             <span class="material-symbols-outlined service-card__meta-icon">schedule</span> 30 Menit
                         </div>
                     </div>
-                    <a class="service-card__button" href="https://wa.me/628123456789">Chat WhatsApp</a>
+                    <button class="service-card__button btn-book-now" data-name="Royal Shaving" data-price="50000" data-price-formatted="Rp 50.000" data-duration="30 Menit" data-duration-minutes="30">Booking Sekarang</button>
                 </article>
                 <!-- Service Card 3 -->
                 <article class="service-card">
@@ -196,7 +197,7 @@
                             <span class="material-symbols-outlined service-card__meta-icon">schedule</span> 75 Menit
                         </div>
                     </div>
-                    <a class="service-card__button" href="https://wa.me/628123456789">Chat WhatsApp</a>
+                    <button class="service-card__button btn-book-now" data-name="The Gentleman Package" data-price="75000" data-price-formatted="Rp 75.000" data-duration="75 Menit" data-duration-minutes="75">Booking Sekarang</button>
                 </article>
             </div>
         </div>
@@ -335,6 +336,191 @@
                 <span class="material-symbols-outlined whatsapp-float__icon">chat</span>
                 <span class="whatsapp-float__tooltip">Book Now</span>
             </a>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="booking-modal" id="bookingModal" aria-hidden="true">
+        <div class="booking-modal__overlay" data-close-modal></div>
+        <div class="booking-modal__content">
+            <div class="booking-modal__header">
+                <h2>Booking Layanan</h2>
+                <button class="booking-modal__close" data-close-modal aria-label="Close modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div class="booking-modal__body">
+                <!-- Step 1: Info & Schedule & Capster & Details -->
+                <form id="bookingForm" class="booking-form">
+                    <div class="booking-section">
+                        <h3>Informasi Layanan</h3>
+                        <div class="service-summary-card">
+                            <div class="service-summary-name" id="b-service-name">-</div>
+                            <div class="service-summary-details">
+                                <span id="b-service-price">-</span>
+                                <span>&bull;</span>
+                                <span id="b-service-duration">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-section">
+                        <h3>Jadwal</h3>
+                        <div class="form-group">
+                            <label for="b-date">Tanggal</label>
+                            <input type="date" id="b-date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pilih Jam</label>
+                            <div class="time-slots">
+                                <label class="time-slot"><input type="radio" name="time" value="10.00" required><span>10.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="11.00" required><span>11.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="12.00" required><span>12.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="13.00" required><span>13.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="14.00" required><span>14.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="15.00" required><span>15.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="16.00" required><span>16.00</span></label>
+                                <label class="time-slot"><input type="radio" name="time" value="17.00" required><span>17.00</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-section" id="capster-section">
+                        <h3>Pilih Capster</h3>
+                        <div class="capster-list">
+                            <label class="capster-item capster-item--booked">
+                                <input type="radio" name="capster" value="Budi" disabled>
+                                <div class="capster-item__info">
+                                    <div class="capster-item__status-icon">⚪</div>
+                                    <div class="capster-item__text">
+                                        <div class="capster-item__name">Budi</div>
+                                        <div class="capster-item__status">Sudah Dibooking</div>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="capster-item capster-item--available">
+                                <input type="radio" name="capster" value="Rian" required>
+                                <div class="capster-item__info">
+                                    <div class="capster-item__status-icon">🟢</div>
+                                    <div class="capster-item__text">
+                                        <div class="capster-item__name">Rian</div>
+                                        <div class="capster-item__status">Tersedia</div>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="capster-item capster-item--available">
+                                <input type="radio" name="capster" value="Agus" required>
+                                <div class="capster-item__info">
+                                    <div class="capster-item__status-icon">🟢</div>
+                                    <div class="capster-item__text">
+                                        <div class="capster-item__name">Agus</div>
+                                        <div class="capster-item__status">Tersedia</div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        <div id="all-capsters-booked-msg" class="form-error hidden">Maaf, semua capster sudah dibooking pada waktu tersebut. Silakan pilih jadwal lain.</div>
+                    </div>
+
+                    <div class="booking-section">
+                        <h3>Data Customer</h3>
+                        <div class="form-group">
+                            <label for="b-name">Nama Lengkap</label>
+                            <input type="text" id="b-name" name="name" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="b-wa">Nomor WhatsApp</label>
+                            <input type="tel" id="b-wa" name="wa" placeholder="0812xxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="b-notes">Catatan (Opsional)</label>
+                            <textarea id="b-notes" name="notes" placeholder="Catatan tambahan..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="booking-section">
+                        <h3>Metode Pembayaran</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="Cash / Bayar di Tempat" required>
+                                <span>Cash / Bayar di Tempat</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="Transfer Bank" required>
+                                <span>Transfer Bank</span>
+                            </label>
+                        </div>
+                        
+                        <div id="transfer-info" class="transfer-info hidden">
+                            <p class="transfer-info__title">Silakan melakukan transfer ke rekening KALLOLO Barbershop.</p>
+                            <div class="transfer-details">
+                                <div class="transfer-detail-row"><span>Bank:</span> <strong>BCA</strong></div>
+                                <div class="transfer-detail-row"><span>Nomor Rekening:</span> <strong>1234567890</strong></div>
+                                <div class="transfer-detail-row"><span>Atas Nama:</span> <strong>KALLOLO Barbershop</strong></div>
+                            </div>
+                            <div class="form-group upload-group">
+                                <label for="b-proof">Upload Bukti Transfer</label>
+                                <input type="file" id="b-proof" name="proof" accept="image/*">
+                                <div class="upload-filename" id="upload-filename">Belum ada file dipilih</div>
+                            </div>
+                        </div>
+                        
+                        <div id="cash-info" class="cash-info hidden">
+                            <p>Pembayaran dilakukan di barbershop.</p>
+                        </div>
+                        
+                        <div id="form-error" class="form-error hidden">Harap lengkapi semua data wajib.</div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-summary" id="btn-show-summary">Tampilkan Ringkasan</button>
+                    </div>
+                </form>
+
+                <!-- Step 2: Summary -->
+                <div id="bookingSummary" class="booking-summary hidden">
+                    <h3>Ringkasan Booking</h3>
+                    <div class="summary-details">
+                        <div class="summary-row"><span>Layanan:</span> <strong id="sum-service">-</strong></div>
+                        <div class="summary-row"><span>Harga:</span> <strong id="sum-price">-</strong></div>
+                        <div class="summary-row"><span>Durasi:</span> <strong id="sum-duration">-</strong></div>
+                        <div class="summary-row"><span>Tanggal:</span> <strong id="sum-date">-</strong></div>
+                        <div class="summary-row"><span>Jam:</span> <strong id="sum-time">-</strong></div>
+                        <div class="summary-row"><span>Capster:</span> <strong id="sum-capster">-</strong></div>
+                        <div class="summary-row"><span>Nama:</span> <strong id="sum-name">-</strong></div>
+                        <div class="summary-row"><span>WhatsApp:</span> <strong id="sum-wa">-</strong></div>
+                        <div class="summary-row"><span>Pembayaran:</span> <strong id="sum-payment">-</strong></div>
+                        <div class="summary-row"><span>Status Pembayaran:</span> <strong id="sum-status" class="status-badge">-</strong></div>
+                    </div>
+                    <div class="form-actions form-actions--split">
+                        <button type="button" class="btn-back" id="btn-back-form">Kembali</button>
+                        <button type="button" class="btn-confirm" id="btn-confirm-booking">KONFIRMASI BOOKING</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Success -->
+                <div id="bookingSuccess" class="booking-success hidden">
+                    <div class="success-icon">
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </div>
+                    <h3>Booking Berhasil!</h3>
+                    <p>Terima kasih, <strong id="succ-name">-</strong>.</p>
+                    <div class="success-summary">
+                        <div class="summary-row"><span>ID Booking:</span> <strong id="succ-id">-</strong></div>
+                        <div class="summary-row"><span>Layanan:</span> <strong id="succ-service">-</strong></div>
+                        <div class="summary-row"><span>Tanggal:</span> <strong id="succ-date">-</strong></div>
+                        <div class="summary-row"><span>Jam:</span> <strong id="succ-time">-</strong></div>
+                        <div class="summary-row"><span>Capster:</span> <strong id="succ-capster">-</strong></div>
+                        <div class="summary-row"><span>Total Harga:</span> <strong id="succ-price">-</strong></div>
+                        <div class="summary-row"><span>Metode Pembayaran:</span> <strong id="succ-payment">-</strong></div>
+                        <div class="summary-row"><span>Status Pembayaran:</span> <strong id="succ-pay-status" class="status-badge">-</strong></div>
+                        <div class="summary-row"><span>Status Booking:</span> <strong id="succ-book-status" class="status-badge">-</strong></div>
+                    </div>
+                    <p class="success-note">Data booking telah disimpan secara lokal.</p>
+                    <button type="button" class="btn-done" data-close-modal>Selesai</button>
+                </div>
+            </div>
         </div>
     </div>
 

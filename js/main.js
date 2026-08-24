@@ -7,6 +7,7 @@ import { initScroll } from './scroll.js';
 import { initGallery } from './gallery.js';
 import { initWhatsApp } from './whatsapp.js';
 import { initAnimation } from './animation.js';
+import { initBooking } from './booking.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize navbar sticky and active states
@@ -26,4 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize Intersection Observer scroll reveal effects
     initAnimation();
+
+    // Initialize Booking Modal
+    initBooking();
 });
